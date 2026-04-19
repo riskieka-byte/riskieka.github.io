@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Girl ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-soft: #ffe4e1;
+            --pink-bold: #ff69b4;
+            --text-color: #555;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pink-soft);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Foto Profil Bulat */
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px white solid;
+            object-fit: cover;
+            margin-top: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-family: 'Caveat', cursive; font-size: 3rem; color: var(--pink-bold); margin-bottom: 0; }
+        
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Galeri Foto Ringan */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .btn-love {
+            background-color: var(--pink-bold);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-love:hover { transform: scale(1.1); }
+
+        footer { margin-top: 50px; font-size: 0.8rem; opacity: 0.6; padding-bottom: 30px;}
+        .love-story {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* efek seperti kertas */
+.paper {
+    background: #fffaf5;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* tulisan kecil atas */
+.label {
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: #d88;
+    margin-bottom: 5px;
+}
+
+/* judul besar */
+.title {
+    font-family: 'Caveat', cursive;
+    font-size: 2.8rem;
+    text-align: center;
+    color: #c94f7c;
+    margin: 0 0 15px;
+}
+
+/* isi cerita */
+.story {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-align: justify;
+    color: #444;
+}
+.gallery-title {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+.special-text {
+    background: #fff0f5;
+    margin-bottom: 10px;
+}
+
+.special-button {
+    background: #fff0f5;
+}
+.special-text h3 {
+    text-align: center;
+    font-size: 1.6rem;
+    color: #ff69b4;
+}
+
+.special-button p {
+    text-align: center;
+    margin-bottom: 10px;
+}
+.special-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.btn-love {
+    margin-top: 10px;
+}
+#flowerEffect {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 9999;
+    background: radial-gradient(circle at bottom, #0b1d2a, #000);
+}
+
+#flowerEffect.active {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* WRAPPER */
+.flower-wrap {
+    margin-bottom: 50px;
+}
+
+/* STEM */
+.stem {
+    width: 6px;
+    height: 0;
+    background: linear-gradient(to top, #14532d, #22c55e);
+    margin: auto;
+    animation: growStem 2s ease forwards;
+}
+
+/* LEAVES */
+.leaf {
+    position: absolute;
+    width: 40px;
+    height: 20px;
+    background: linear-gradient(135deg, #22c55e, #166534);
+    border-radius: 50% 0;
+    top: 80px;
+    opacity: 0;
+    animation: leafAppear 1.5s ease forwards;
+}
+
+.l1 { left: -30px; transform: rotate(-30deg); animation-delay: 1s; }
+.l2 { right: -30px; transform: rotate(30deg); animation-delay: 1.2s; }
+
+/* FLOWER BODY */
+.flower-real {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+/* PETALS */
+.petal {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background: radial-gradient(circle at top, #ff9ecb, #ff4da6);
+    border-radius: 50%;
+    top: 0;
+    left: 30px;
+    transform-origin: bottom center;
+    opacity: 0;
+    animation: bloom 2s ease forwards, float 3s ease-in-out infinite;
+}
+
+/* posisi kelopak */
+.p1 { transform: rotate(0deg); animation-delay: 1s; }
+.p2 { transform: rotate(90deg); animation-delay: 1.2s; }
+.p3 { transform: rotate(180deg); animation-delay: 1.4s; }
+.p4 { transform: rotate(270deg); animation-delay: 1.6s; }
+
+/* tengah bunga */
+.center {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #fff, #ffd700);
+    border-radius: 50%;
+    top: 35px;
+    left: 45px;
+    opacity: 0;
+    animation: bloom 1s ease forwards 2s;
+}
+
+/* ANIMASI */
+@keyframes growStem {
+    from { height: 0; }
+    to { height: 120px; }
+}
+
+@keyframes bloom {
+    from {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes leafAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* gerakan hidup */
+@keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.03); }
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="Lala.jpg" class="profile-pic" alt="Foto Dia">
+        <h1>Hai, Cantik!</h1>
+
+        <div class="section">
+            <h3>Tentang Dia</h3>
+            <p>Namanya <strong>Laelatul Janah</strong> atau yang biasa aku panggil Lala, Dia lahir pada tanggal 27 Januari 2007. Dia sosok yang sangat sempurna buat aku, dia cantik dan dia sangat baik ke semua orang, indah hatinya juga indah rupawan. Aku sangat bersyukur bisa mempunyai dia, dia membuat hari hariku terasa ringan, bahkan di saat aku lagi capek atau lagi badmood🌻</p>
+            <p>Dia sangat menyukai jajanan, jajanan yang paling dia suka adalah lumbas alias lumpia basah. Selain itu, dia juga suka cikuro, mochi, dan dimsum mentai. banyak sih sebenernya, hampir semua jajanan dia suka. ketika melihat jajanan mata dia langsung berbinar, seperti anak kecil yang diturutin kemauannya ketika dia menginginkan sesuatu.</p>
+        </div>
+      <div class="section love-story">
+    <div class="paper">
+        <p class="label">AWAL DARI SEGALANYA</p>
+        <h2 class="title">Bagaimana Kita Bertemu</h2>
+
+        <p class="story">
+            tanggal 1 maret 2026 kita tanpa sengaja dipertemuka di map sambung kata di satu server yang sama, kita yang tanpa sengaja main bareng waktu itu dan kamu yang tanpa sengaja nantang aku duel lagi, lagi dan lagi. kamu yang dulu pertama kali panggil aku "ini" WKWKWK.
+        </p>
+    </div>
+
+</div>
+</div>
+        <div class="section">
+            <h3 class="gallery-title">My Favorite Person</h3>
+            <div class="gallery">
+                <img src="La.jpg" alt="Foto 1">
+                <img src="masker.jpg" alt="Foto 2">
+                <img src="cantik.jpg" alt="Foto 3">
+                <img src="lucu.jpg" alt="Foto 4">
+            </div>
+        </div>
+
+<!-- BAGIAN 1 -->
+<div class="section special-text">
+    <h3>Aku mau ngasih tau betapa sayangnya aku dan takutnya aku kehilangan kamu. Aku minta maaf kalau masih sering gagal jadi cowo yang kamu mau, bikin kamu nangis. Hubungan kita emang terkadang naik turun, kadang kita happy, bahagia merasakan berbunga bunga, terkadang juga kita di landa masalah, kita nangis, kecewa satu sama lain. tapi apapun yang terjadi kedepannya aku pengen kita saling memiliki, aku pingin kamu selamanya, aku pingin kamu berada di samping aku lebih dari selamanya. aku yakin sama kamu bakalan ngebuat kita cepat sampai ke tujuan kita, aku menerima semua kekurangan kamu, baik dan buruknya kamu, apapun tentang kamu aku terima dengan senang hati. Jangam pernah bosan sama aku ya sayang? karena aku ga mau siapapun lagi selain kamu. kalau ada yang kurang kita tambahin sama sama ya dan kalau ada salah kita cari solusi nya bersama sama. aku ga mau belajar mencintai orang lain selain kamu, jadi izinin aku buat selalu mencintai kamu ya?</h3>
+</div>
+
+<!-- BAGIAN 2 -->
+<div class="section special-button">
+    <p>Klik tombol nya sayanggg</p>
+<a href="#" id="loveBtn" class="btn-love">Klik Disini ❤️</a>
+</div>
+        <footer>Made with Love for [Nama Dia]</footer>
+    </div>
+
+<div id="flowerEffect">
+  <div class="flower-wrap">
+    
+    <div class="flower-real">
+      <div class="petal p1"></div>
+      <div class="petal p2"></div>
+      <div class="petal p3"></div>
+      <div class="petal p4"></div>
+      <div class="center"></div>
+      <div class="stem"></div>
+      <div class="leaf l1"></div>
+      <div class="leaf l2"></div>
+    </div>
+
+  </div>
+</div>
+<script>
+const btn = document.getElementById("loveBtn");
+const effect = document.getElementById("flowerEffect");
+
+btn.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    effect.classList.add("active");
+
+    setTimeout(() => {
+        effect.classList.remove("active");
+    }, 6000);
+});
+</script>
+</body>
+</html>
